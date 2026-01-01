@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 Board Exam Study Planner</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4f46e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    table th {
+      background: #eef2ff;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      transform: scale(1.2);
+      margin-right: 8px;
+    }
+    .progress {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e5e7eb;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>📘 Class 10 Board Exam Planner</h1>
+  <p>Goal: <strong>Full syllabus completed by 20 January</strong></p>
+</header><section>
+  <div class="card">
+    <h2>🕒 Daily Timetable</h2>
+    <table>
+      <tr><th>Time</th><th>What to Study</th></tr>
+      <tr><td>Morning (2–2.5 hrs)</td><td>Maths / Science (New chapter)</td></tr>
+      <tr><td>Afternoon (1.5 hrs)</td><td>SST (1 chapter + notes)</td></tr>
+      <tr><td>Evening (1 hr)</td><td>English / Hindi</td></tr>
+      <tr><td>Night (30–45 min)</td><td>Revision + formulas</td></tr>
+    </table>
+  </div>  <div class="card">
+    <h2>✅ Daily Checklist</h2>
+    <label><input type="checkbox" id="maths"> Maths done</label>
+    <label><input type="checkbox" id="science"> Science done</label>
+    <label><input type="checkbox" id="sst"> SST done</label>
+    <label><input type="checkbox" id="english"> English done</label>
+    <label><input type="checkbox" id="hindi"> Hindi done</label>
+    <label><input type="checkbox" id="revision"> Revision done</label>
+    <div class="progress" id="progress"></div>
+  </div>
+</section><footer>
+  <p>Be honest with yourself. Consistency wins boards.</p>
+</footer><script>
+  const boxes = document.querySelectorAll('input[type="checkbox"]');
+  const progress = document.getElementById('progress');
+
+  function updateProgress() {
+    let checked = 0;
+    boxes.forEach(box => {
+      if (box.checked) checked++;
+      localStorage.setItem(box.id, box.checked);
+    });
+    progress.textContent = `Completed ${checked} / ${boxes.length} tasks today`;
+  }
+
+  boxes.forEach(box => {
+    box.checked = localStorage.getItem(box.id) === 'true';
+    box.addEventListener('change', updateProgress);
+  });
+
+  updateProgress();
+</script></body>
+</html>
